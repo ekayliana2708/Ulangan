@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Pemrograman</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1e3c72,#2a5298,#6a11cb);
+    color:white;
+    overflow-x:hidden;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.glass{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.2);
+    padding:30px;
+    animation:fadeIn 1s ease;
+}
+
+.hidden{
+    display:none !important;
+}
+
+h1,h2,h3{
+    text-align:center;
+}
+
+.title{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,0.3);
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+.input-group{
+    margin:20px 0;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    border:none;
+    padding:14px 24px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:0.3s;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+.center{
+    text-align:center;
+}
+
+.timer{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.progress-container{
+    width:100%;
+    height:18px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(to right,#00ff99,#00c3ff);
+    transition:0.3s;
+}
+
+.question-card{
+    margin-top:20px;
+}
+
+.question-number{
+    font-size:18px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.question{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.option{
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.12);
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid transparent;
+    word-wrap:break-word;
+}
+
+.option:hover{
+    background:rgba(255,255,255,0.2);
+    transform:translateX(5px);
+}
+
+.option.selected{
+    border:2px solid #00ffea;
+    background:rgba(0,255,234,0.2);
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.result-box{
+    margin-top:20px;
+    text-align:center;
+}
+
+.result-icon{
+    font-size:80px;
+    margin-bottom:20px;
+}
+
+.lulus-icon{
+    color:#00ff99;
+    text-shadow:0 0 20px #00ff99;
+}
+
+.gagal-icon{
+    color:#ff4d4d;
+    text-shadow:0 0 20px #ff4d4d;
+}
+
+.score{
+    font-size:70px;
+    font-weight:700;
+    margin:20px 0;
+}
+
+.status{
+    font-size:30px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.lulus{
+    color:#00ff99;
+}
+
+.gagal{
+    color:#ff4d4d;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 0 20px rgba(255,255,255,0.1);
+}
+
+.stat-card i{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.stat-card h2{
+    font-size:35px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th,
+table td{
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.badge.lulus{
+    background:limegreen;
+    color:white;
+}
+
+.badge.gagal{
+    background:red;
+    color:white;
+}
+
+.search-box{
+    margin-top:20px;
+}
+
+.loading{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    flex-direction:column;
+}
+
+.loader{
+    width:60px;
+    height:60px;
+    border:6px solid rgba(255,255,255,0.2);
+    border-top:6px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+    .title{
+        font-size:28px;
+    }
+
+    .question{
+        font-size:18px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .score{
+        font-size:50px;
+    }
+}
+/* FOOTER */
+
+.footer{
+    margin-top:40px;
+    padding:20px;
+    text-align:center;
+    color:white;
+    opacity:0.8;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HALAMAN AWAL -->
+<div id="startPage" class="glass">
+
+    <h1 class="title">Ulangan Dasar-Dasar Pemrograman</h1>
+
+    <p class="subtitle">CBT Online Modern</p>
+
+    <div class="input-group">
+        <input type="text" id="username" placeholder="Masukkan Nama Anda">
+    </div>
+
+    <div class="center">
+        <button onclick="startExam()">
+            <i class="fa-solid fa-play"></i> Mulai Ujian
+        </button>
+    </div>
+
+    <div class="center" style="margin-top:20px;">
+        <button onclick="showHistory()">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+        </button>
+    </div>
+
+</div>
+
+<!-- HALAMAN UJIAN -->
+<div id="examPage" class="glass hidden">
+
+    <div class="timer" id="timer">
+        30:00
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="question-card">
+
+        <div class="question-number" id="questionNumber"></div>
+
+        <div class="question" id="questionText"></div>
+
+        <div class="options" id="options"></div>
+
+    </div>
+
+    <div class="navigation">
+
+        <button onclick="prevQuestion()">
+            <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+
+        <button onclick="nextQuestion()">
+            Next <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <button onclick="finishExam()">
+            <i class="fa-solid fa-paper-plane"></i> Selesai
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HASIL -->
+<div id="resultPage" class="glass hidden">
+
+    <h1>Hasil Ujian</h1>
+
+    <div class="result-box" id="resultBox"></div>
+
+</div>
+
+<!-- HISTORY -->
+<div id="historyPage" class="glass hidden">
+
+    <h1>History Hasil Ujian</h1>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari Nama..." onkeyup="searchHistory()">
+    </div>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Nilai</th>
+                <th>Benar</th>
+                <th>Salah</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="historyTable"></tbody>
+
+    </table>
+
+    <div class="center" style="margin-top:20px;">
+        <button onclick="backHome()">
+            <i class="fa-solid fa-house"></i> Kembali
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- LOADING -->
+<div class="loading hidden" id="loading">
+
+    <div class="loader"></div>
+
+    <p style="margin-top:20px;">Menghitung Nilai...</p>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"Apa fungsi variabel dalam pemrograman?",
+o:["Menyimpan data","Menghapus program","Membuat gambar","Menyalakan komputer","Menghubungkan internet"],
+a:0
+},
+
+{
+q:"Tipe data untuk bilangan bulat adalah?",
+o:["String","Boolean","Integer","Array","Object"],
+a:2
+},
+
+{
+q:"Operator untuk penjumlahan adalah?",
+o:["-","+","/","=","%"],
+a:1
+},
+
+{
+q:"Percabangan dalam JavaScript menggunakan?",
+o:["loop","switch","break","continue","class"],
+a:1
+},
+
+{
+q:"Perulangan untuk mengulang data disebut?",
+o:["if","alert","loop","prompt","parse"],
+a:2
+},
+
+{
+q:"img src digunakan untuk",
+o:["Menyimpan warna","Menghapus CSS","Mengelompokkan kode","Memuat gambar","Menghubungkan wifi"],
+a:3
+},
+
+{
+q:"Array digunakan untuk?",
+o:["Satu data","Banyak data","Menghapus file","Membuat CSS","Mengatur internet"],
+a:1
+},
+
+{
+q:"HTML digunakan untuk?",
+o:["Database","Desain","Struktur web","Animasi","Server"],
+a:2
+},
+
+{
+q:"CSS digunakan untuk?",
+o:["Logika","Struktur","Desain web","Database","Server"],
+a:2
+},
+
+{
+q:"JavaScript digunakan untuk?",
+o:["Membuat interaksi","Membuat database","Menyimpan file","Mencetak kertas","Membuat server"],
+a:0
+},
+
+{
+q:"Tag HTML untuk judul besar?",
+o:["p","h1","br","hr","span"],
+a:1
+},
+
+{
+q:"Properti CSS untuk warna teks?",
+o:["font","background","text","color","style"],
+a:3
+},
+
+{
+q:"Method untuk menampilkan alert?",
+o:["log()","alert()","print()","show()","msg()"],
+a:1
+},
+
+{
+q:"Boolean hanya memiliki?",
+o:["1 nilai","2 nilai","3 nilai","4 nilai","5 nilai"],
+a:1
+},
+
+{
+q:"Operator perbandingan adalah?",
+o:["+=","==","++","//","&&&"],
+a:1
+},
+
+{
+q:"Loop yang cocok untuk jumlah pasti?",
+o:["while","for","switch","if","case"],
+a:1
+},
+
+{
+q:"Fungsi untuk mencetak di console?",
+o:["console.log()","alert()","print()","write()","echo()"],
+a:0
+},
+
+{
+q:"CSS singkatan dari?",
+o:["Creative Style Sheet","Cascading Style Sheets","Coding Style Syntax","Color Style System","Creative Syntax Style"],
+a:1
+},
+
+{
+q:"Tag untuk paragraf?",
+o:["h1","img","p","table","a"],
+a:2
+},
+
+{
+q:"JavaScript dijalankan di?",
+o:["Browser","Kalkulator","Printer","Speaker","Scanner"],
+a:0
+}
+
+];
+
+let currentQuestion = 0;
+let answers = [];
+let timer;
+let timeLeft = 1800;
+let shuffledQuestions = [];
+
+function shuffleArray(array){
+    return array.sort(()=>Math.random()-0.5);
+}
+
+function startExam(){
+
+    const username = document.getElementById("username").value.trim();
+
+    if(username === ""){
+        alert("Nama wajib diisi!");
+        return;
+    }
+
+    localStorage.setItem("username",username);
+
+    shuffledQuestions = shuffleArray([...questions]);
+
+    answers = [];
+
+    currentQuestion = 0;
+
+    timeLeft = 1800;
+
+    document.getElementById("startPage").classList.add("hidden");
+
+    document.getElementById("examPage").classList.remove("hidden");
+
+    loadQuestion();
+
+    startTimer();
+}
+
+function loadQuestion(){
+
+    const q = shuffledQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").innerHTML =
+    `Soal ${currentQuestion+1} dari ${shuffledQuestions.length}`;
+
+    document.getElementById("questionText").innerHTML = q.q;
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.o.forEach((option,index)=>{
+
+        const div = document.createElement("div");
+
+        div.classList.add("option");
+
+        div.innerHTML = `
+        <b>${String.fromCharCode(65 + index)}.</b> ${option}
+        `;
+
+        if(answers[currentQuestion] === index){
+            div.classList.add("selected");
+        }
+
+        div.onclick = ()=>selectAnswer(index);
+
+        optionsDiv.appendChild(div);
+
+    });
+
+    updateProgress();
+}
+
+function selectAnswer(index){
+
+    answers[currentQuestion] = index;
+
+    loadQuestion();
+}
+
+function nextQuestion(){
+
+    if(currentQuestion < shuffledQuestions.length-1){
+
+        currentQuestion++;
+
+        loadQuestion();
+    }
+}
+
+function prevQuestion(){
+
+    if(currentQuestion > 0){
+
+        currentQuestion--;
+
+        loadQuestion();
+    }
+}
+
+function updateProgress(){
+
+    const progress =
+    ((currentQuestion+1)/shuffledQuestions.length)*100;
+
+    document.getElementById("progressBar").style.width =
+    progress + "%";
+}
+
+function startTimer(){
+
+    clearInterval(timer);
+
+    timer = setInterval(()=>{
+
+        timeLeft--;
+
+        const minutes = Math.floor(timeLeft/60);
+
+        const seconds = timeLeft%60;
+
+        document.getElementById("timer").innerHTML =
+        `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+        if(timeLeft <= 0){
+
+            clearInterval(timer);
+
+            finishExam();
+        }
+
+    },1000);
+}
+
+function finishExam(){
+
+    clearInterval(timer);
+
+    document.getElementById("loading").classList.remove("hidden");
+
+    setTimeout(()=>{
+
+        document.getElementById("loading").classList.add("hidden");
+
+        let correct = 0;
+
+        shuffledQuestions.forEach((q,index)=>{
+
+            if(answers[index] === q.a){
+                correct++;
+            }
+
+        });
+
+        let wrong = shuffledQuestions.length - correct;
+
+        let score =
+        Math.round((correct/shuffledQuestions.length)*100);
+
+        let status =
+        score >= 80 ? "LULUS" : "TIDAK LULUS";
+
+        const resultData = {
+
+            nama:localStorage.getItem("username"),
+            nilai:score,
+            benar:correct,
+            salah:wrong,
+            status:status,
+            tanggal:new Date().toLocaleString()
+
+        };
+
+        let history =
+        JSON.parse(localStorage.getItem("history")) || [];
+
+        history.push(resultData);
+
+        localStorage.setItem("history",JSON.stringify(history));
+
+        document.getElementById("examPage").classList.add("hidden");
+
+        document.getElementById("resultPage").classList.remove("hidden");
+
+        let html = `
+
+        <div class="result-icon ${score >=80 ? 'lulus-icon':'gagal-icon'}">
+            <i class="fa-solid ${score >=80 ? 'fa-trophy':'fa-circle-xmark'}"></i>
+        </div>
+
+        <h2>${resultData.nama}</h2>
+
+        <div class="score">
+            ${score}
+        </div>
+
+        <div class="status ${score >=80 ? 'lulus':'gagal'}">
+            ${status}
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <i class="fa-solid fa-check lulus"></i>
+                <p>Jawaban Benar</p>
+                <h2>${correct}</h2>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-xmark gagal"></i>
+                <p>Jawaban Salah</p>
+                <h2>${wrong}</h2>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-star"></i>
+                <p>Nilai Akhir</p>
+                <h2>${score}</h2>
+            </div>
+
+        </div>
+
+        `;
+
+        if(score < 80){
+
+            html += `
+            <h3 class="gagal" style="margin-top:30px;">
+            Nilai Anda belum memenuhi standar,
+            silakan ulangi ujian.
+            </h3>
+
+            <div class="center" style="margin-top:20px;">
+
+                <button onclick="retryExam()">
+
+                <i class="fa-solid fa-rotate-right"></i>
+                Ujian Ulang
+
+                </button>
+
+            </div>
+            `;
+
+        }else{
+
+            html += `
+            <h3 class="lulus" style="margin-top:30px;">
+            🎉 Selamat Anda Lulus!
+            </h3>
+
+            <div class="center" style="margin-top:20px;">
+
+                <button onclick="backHome()">
+
+                <i class="fa-solid fa-house"></i>
+                Kembali
+
+                </button>
+
+            </div>
+            `;
+        }
+
+        document.getElementById("resultBox").innerHTML = html;
+
+    },2000);
+}
+
+function retryExam(){
+
+    location.reload();
+}
+
+function showHistory(){
+
+    document.getElementById("startPage").classList.add("hidden");
+
+    document.getElementById("historyPage").classList.remove("hidden");
+
+    loadHistory();
+}
+
+function loadHistory(){
+
+    const history =
+    JSON.parse(localStorage.getItem("history")) || [];
+
+    const table =
+    document.getElementById("historyTable");
+
+    table.innerHTML = "";
+
+    history.reverse().forEach(item=>{
+
+        table.innerHTML += `
+        <tr>
+
+            <td>${item.nama}</td>
+            <td>${item.nilai}</td>
+            <td>${item.benar}</td>
+            <td>${item.salah}</td>
+            <td>${item.tanggal}</td>
+
+            <td>
+                <span class="badge ${item.status === 'LULUS' ? 'lulus':'gagal'}">
+                ${item.status}
+                </span>
+            </td>
+
+        </tr>
+        `;
+
+    });
+}
+
+function searchHistory(){
+
+    const keyword =
+    document.getElementById("searchInput").value.toLowerCase();
+
+    const rows =
+    document.querySelectorAll("#historyTable tr");
+
+    rows.forEach(row=>{
+
+        const text = row.innerText.toLowerCase();
+
+        row.style.display =
+        text.includes(keyword) ? "" : "none";
+
+    });
+}
+
+function backHome(){
+
+    location.reload();
+}
+
+</script>
+       <!-- FOOTER -->
+<footer class="footer">
+        <p>
+            ©_ekayliana 2026 CBT Pemrograman | Dibuat Dengan HTML, CSS & JavaScript
+        </p>
+    </div>
+
+</footer>
+</body>
+</html>
